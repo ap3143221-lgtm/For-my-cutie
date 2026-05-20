@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry Kajal! 💜</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f3e5f5, #e8eaf6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.75);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        h1 {
+            color: #4a148c;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #311b92;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 30px;
+            animation: float 6s linear infinite;
+            bottom: -50px;
+            opacity: 0.8;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #7e57c2, #ba68c8);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(126, 87, 194, 0.4);
+            transition: 0.3s transform ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        #hidden-message {
+            display: none;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #d81b60;
+            font-size: 1.2rem;
+            animation: popUp 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popUp {
+            0% { transform: scale(0.8); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div style="font-size: 60px; margin-bottom: 10px;">🥺💜</div>
+        <h1>I am Really Sorry, Kajal!</h1>
+        <p>Mujhe pata hai tum gussa ho, par meri pyari bestie mujhse zyada der tak gussa nahi reh sakti na? Dekho tumhare liye tumhare fav <b>Hyacinth Flowers</b> bhi mangvaye hain! Maan jao na ab? ✨</p>
+        
+        <button class="btn" onclick="forgiveMe()">Please Forgive Me? 🥺</button>
+        
+        <div id="hidden-message">Yaaay! I love you bestie! 🫂💜 Chalo ab jaldi se smile karo!</div>
+    </div>
+
+    <script>
+        function createFlower() {
+            const flowerEmojis = ['🪻', '🌸', '💜'];
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            
+            flower.innerText = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 3 + 4 + 's';
+            flower.style.fontSize = Math.random() * 20 + 20 + 'px';
+            
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, 7000);
+        }
+
+        setInterval(createFlower, 300);
+
+        function forgiveMe() {
+            const msg = document.getElementById('hidden-message');
+            msg.style.display = 'block';
+            
+            for(let i=0; i<20; i++) {
+                setTimeout(createFlower, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
